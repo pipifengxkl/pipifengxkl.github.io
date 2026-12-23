@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>江湖小侠客</title>
+  <meta name="description" content="江湖小侠客：一款轻量的网页武侠养成小游戏。">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="title-bar">
+      <h1 class="game-title">江湖小侠客</h1>
+      <p class="subtitle">一剑一酒一江湖</p>
+    </header>
+
+    <!-- 创建角色 -->
+    <section id="create-screen" class="panel" hidden>
+      <h2 class="panel-title">初入江湖</h2>
+      <form id="create-form" class="create-form">
+        <label class="field">
+          <span>侠名</span>
+          <input id="hero-name" name="name" maxlength="8" required placeholder="如：沈小白" autocomplete="off">
+        </label>
+        <fieldset class="field">
+          <legend>拜入门派</legend>
+          <div id="sect-options" class="sect-options"></div>
+        </fieldset>
+        <button type="submit" class="btn btn-primary">踏入江湖</button>
+      </form>
+    </section>
+
+    <!-- 主界面 -->
+    <section id="main-screen" class="panel" hidden>
+      <div class="hero-head">
+        <div class="hero-info">
+          <h2 id="hero-title" class="hero-name"></h2>
+          <p id="hero-sub" class="hero-sub"></p>
+        </div>
+        <button id="fortune-open" type="button" class="btn btn-fortune" aria-haspopup="dialog">
+          <span class="seal" aria-hidden="true">签</span>每日江湖签<span id="fortune-dot" class="dot" hidden></span>
+        </button>
+      </div>
+
+      <dl class="stats">
+        <div class="stat"><dt>等级</dt><dd id="stat-level"></dd></div>
+        <div class="stat"><dt>气血</dt><dd id="stat-hp"></dd></div>
+        <div class="stat"><dt>银两</dt><dd id="stat-silver"></dd></div>
+      </dl>
+      <div class="exp-bar" aria-label="修为">
+        <div id="exp-fill" class="exp-fill"></div>
+        <span id="exp-text" class="exp-text"></span>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn" data-action="train">练功</button>
+        <button type="button" class="btn" data-action="adventure">闯荡</button>
+        <button type="button" class="btn" data-action="rest">歇脚</button>
+      </div>
+
+      <ol id="log" class="log" aria-live="polite"></ol>
+
+      <button id="reset" type="button" class="link-btn">重新开始</button>
+    </section>
+  </main>
+
+  <!-- 每日江湖签弹窗 -->
+  <div id="fortune-modal" class="modal" hidden>
+    <div class="modal-mask" data-close></div>
+    <div class="fortune-card" role="dialog" aria-modal="true" aria-labelledby="fortune-level">
+      <button type="button" class="modal-close" data-close aria-label="关闭">×</button>
+      <p id="fortune-date" class="fortune-date"></p>
+      <p id="fortune-level" class="fortune-level"></p>
+      <p id="fortune-motto" class="fortune-motto"></p>
+      <dl class="fortune-grid">
+        <div class="good"><dt>宜</dt><dd id="fortune-good"></dd></div>
+        <div class="bad"><dt>忌</dt><dd id="fortune-bad"></dd></div>
+        <div><dt>幸运方位</dt><dd id="fortune-dir"></dd></div>
+        <div><dt>幸运兵器</dt><dd id="fortune-weapon"></dd></div>
+      </dl>
+      <p id="fortune-for" class="fortune-for"></p>
+      <button id="fortune-copy" type="button" class="btn btn-primary">复制分享文案</button>
+      <textarea id="fortune-fallback" class="fortune-fallback" readonly hidden aria-label="分享文案"></textarea>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="fortune.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
