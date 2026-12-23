@@ -136,6 +136,7 @@
   }
 
   function legacyCopy(text) {
+    var prevFocus = document.activeElement;
     var ta = document.createElement('textarea');
     ta.value = text;
     ta.setAttribute('readonly', '');
@@ -146,6 +147,7 @@
     var ok = false;
     try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
     document.body.removeChild(ta);
+    if (prevFocus && prevFocus.focus) prevFocus.focus();
     return ok;
   }
 
